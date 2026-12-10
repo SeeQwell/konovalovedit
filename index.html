@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0718">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&family=Onest:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: one narrow column on a deep violet night sky; gradient violet -> blue carries every accent. Single dark theme by choice. */
 :root {
@@ -22,8 +22,8 @@
   --blue: #4f7dff;
   --sky: #6fc3ff;
   --grad: linear-gradient(100deg, #b18cff 0%, #7f6bff 40%, #4f7dff 75%, #6fc3ff 100%);
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-accent: "Instrument Serif", Georgia, serif;
+  --font-display: "Bricolage Grotesque", "Onest", "Segoe UI", system-ui, sans-serif;
+  --font-accent: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
   --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
   --wrap: 1120px;
   --radius: 20px;
@@ -71,6 +71,12 @@ em {
 .icon-btn { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); transition: border-color .2s, background .2s, transform .2s; }
 .icon-btn:hover { border-color: rgba(170,160,255,.5); background: rgba(139,92,246,.18); transform: translateY(-1px); }
 .icon-btn svg { width: 18px; height: 18px; }
+
+/* Language switcher */
+.lang { display: flex; padding: 3px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+.lang button { appearance: none; border: 0; background: transparent; color: var(--muted); font: 700 .8rem/1 var(--font-body); letter-spacing: .06em; padding: 9px 10px; border-radius: 9px; cursor: pointer; transition: color .2s, background .2s; }
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { color: #fff; background: linear-gradient(100deg, #8b5cf6, #4f7dff); }
 
 /* Hero */
 .hero { padding-top: 64px; }
@@ -171,9 +177,9 @@ footer .right { display: flex; align-items: center; gap: 16px; }
   <div class="wrap">
     <a class="logo" href="#top">konovalovedit<span>.</span></a>
     <nav class="nav-links" aria-label="Main">
-      <a class="text" href="#work">Work</a>
-      <a class="text" href="#about">About</a>
-      <a class="text" href="#contact">Get in touch</a>
+      <a class="text" href="#work" data-i18n="navWork">Work</a>
+      <a class="text" href="#about" data-i18n="navAbout">About</a>
+      <a class="text" href="#contact" data-i18n="navContact">Get in touch</a>
       <div class="socials">
         <a class="icon-btn" href="https://t.me/SeeQwell" aria-label="Telegram">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.3 2.9 10.5c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8s.7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.3-1.8ZM8.3 13.1l9.4-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.4-1.9-4.7Z"/></svg>
@@ -181,6 +187,10 @@ footer .right { display: flex; align-items: center; gap: 16px; }
         <a class="icon-btn" href="https://www.instagram.com/konovalovedit/" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-ru" data-lang="ru" aria-pressed="false">RU</button>
       </div>
     </nav>
   </div>
@@ -190,19 +200,19 @@ footer .right { display: flex; align-items: center; gap: 16px; }
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="badge"><span class="dot"></span>Available for new projects</div>
-        <h1>Edits that feel <em>current</em>, cut for <em>every screen</em>.</h1>
-        <p class="lead">Video editing for creators and brands. Vertical, horizontal, and anything you want to try next.</p>
+        <div class="badge"><span class="dot"></span><span data-i18n="badge">Available for new projects</span></div>
+        <h1 data-i18n="h1">Edits that feel <em>current</em>, cut for <em>every screen</em>.</h1>
+        <p class="lead" data-i18n="lead">Video editing for creators and brands. Vertical, horizontal, and anything you want to try next.</p>
         <ul class="ticks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Fluent in what's trending</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Open to any idea or experiment</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="tick1">Fluent in what's trending</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="tick2">Open to any idea or experiment</span></li>
         </ul>
         <div class="actions">
           <a class="btn btn-primary" href="https://t.me/SeeQwell">
-            Message me on Telegram
+            <span data-i18n="btnTg">Message me on Telegram</span>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.3 2.9 10.5c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8s.7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.3-1.8ZM8.3 13.1l9.4-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.4-1.9-4.7Z"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#work">See the work</a>
+          <a class="btn btn-ghost" href="#work" data-i18n="btnWork">See the work</a>
         </div>
       </div>
 
@@ -210,8 +220,8 @@ footer .right { display: flex; align-items: center; gap: 16px; }
       <div class="slot r-16x9 hero-media" data-video="assets/video/hero.mp4" data-loop>
         <div class="slot-label">
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="slot-name">Showreel</span>
-          <span class="slot-meta">Hero video · coming soon</span>
+          <span class="slot-name" data-i18n="showreel">Showreel</span>
+          <span class="slot-meta" data-i18n="heroSoon">Hero video · coming soon</span>
         </div>
       </div>
     </div>
@@ -220,40 +230,40 @@ footer .right { display: flex; align-items: center; gap: 16px; }
   <section id="work">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Portfolio</p>
-        <h2>A few pieces of <em>my work</em></h2>
+        <p class="eyebrow" data-i18n="eyebrow">Portfolio</p>
+        <h2 data-i18n="workTitle">A few pieces of <em>my work</em></h2>
       </div>
 
-      <p class="sub">Vertical <small>9:16 · REELS</small></p>
+      <p class="sub" data-i18n="subVert">Vertical <small>9:16 · REELS</small></p>
       <div class="reels">
         <!-- REEL SLOT 1 -->
         <div class="slot r-9x16" data-video="assets/video/reel-1.mp4"><div class="slot-label">
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="slot-name">Reel 01</span><span class="slot-meta">Coming soon</span>
+          <span class="slot-name"><span data-i18n="reel">Reel</span> 01</span><span class="slot-meta" data-i18n="soon">Coming soon</span>
         </div></div>
         <!-- REEL SLOT 2 -->
         <div class="slot r-9x16" data-video="assets/video/reel-2.mp4"><div class="slot-label">
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="slot-name">Reel 02</span><span class="slot-meta">Coming soon</span>
+          <span class="slot-name"><span data-i18n="reel">Reel</span> 02</span><span class="slot-meta" data-i18n="soon">Coming soon</span>
         </div></div>
         <!-- REEL SLOT 3 -->
         <div class="slot r-9x16" data-video="assets/video/reel-3.mp4"><div class="slot-label">
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="slot-name">Reel 03</span><span class="slot-meta">Coming soon</span>
+          <span class="slot-name"><span data-i18n="reel">Reel</span> 03</span><span class="slot-meta" data-i18n="soon">Coming soon</span>
         </div></div>
       </div>
 
-      <p class="sub">Horizontal <small>16:9 · VIDEO</small></p>
+      <p class="sub" data-i18n="subHor">Horizontal <small>16:9 · VIDEO</small></p>
       <div class="wide">
         <!-- HORIZONTAL SLOT 1 -->
         <div class="slot r-16x9" data-video="assets/video/video-1.mp4"><div class="slot-label">
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="slot-name">Video 01</span><span class="slot-meta">Coming soon</span>
+          <span class="slot-name"><span data-i18n="video">Video</span> 01</span><span class="slot-meta" data-i18n="soon">Coming soon</span>
         </div></div>
         <!-- HORIZONTAL SLOT 2 -->
         <div class="slot r-16x9" data-video="assets/video/video-2.mp4"><div class="slot-label">
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="slot-name">Video 02</span><span class="slot-meta">Coming soon</span>
+          <span class="slot-name"><span data-i18n="video">Video</span> 02</span><span class="slot-meta" data-i18n="soon">Coming soon</span>
         </div></div>
       </div>
     </div>
@@ -262,16 +272,16 @@ footer .right { display: flex; align-items: center; gap: 16px; }
   <section id="about" class="about">
     <div class="wrap about-grid">
       <div class="slot portrait">
-        <img src="assets/profile.jpg" alt="Sergei, video editor" width="900" height="1200">
+        <img src="assets/profile.jpg" alt="Sergei, video editor" data-i18n-alt="photoAlt" width="900" height="1200">
       </div>
       <div>
-        <h2>Hi, I'm <em>Sergei</em></h2>
-        <p>I'm a video editor for people who'd rather <strong>try something new</strong> than repeat what already worked. I'm open to any project and any experiment: a first reel for a new page, a series, a brand piece, or an idea nobody has tested yet.</p>
-        <p>I keep a close eye on what's trending, from formats and pacing to sounds and transitions, and I edit in both <strong>vertical</strong> and <strong>horizontal</strong>, so one idea can live on every platform.</p>
+        <h2 data-i18n="aboutTitle">Hi, I'm <em>Sergei</em></h2>
+        <p data-i18n="about1">I'm a video editor for people who'd rather <strong>try something new</strong> than repeat what already worked. I'm open to any project and any experiment: a first reel for a new page, a series, a brand piece, or an idea nobody has tested yet.</p>
+        <p data-i18n="about2">I keep a close eye on what's trending, from formats and pacing to sounds and transitions, and I edit in both <strong>vertical</strong> and <strong>horizontal</strong>, so one idea can live on every platform.</p>
         <div class="facts">
           <div class="fact"><b>9:16</b><span>Reels, Shorts, TikTok</span></div>
-          <div class="fact"><b>16:9</b><span>YouTube and long-form</span></div>
-          <div class="fact"><b>Any</b><span>Project, niche or experiment</span></div>
+          <div class="fact"><b>16:9</b><span data-i18n="fact2">YouTube and long-form</span></div>
+          <div class="fact"><b data-i18n="fact3b">Any</b><span data-i18n="fact3">Project, niche or experiment</span></div>
         </div>
       </div>
     </div>
@@ -280,8 +290,8 @@ footer .right { display: flex; align-items: center; gap: 16px; }
   <section id="contact">
     <div class="wrap">
       <div class="cta">
-        <h2>Got an <em>idea</em>? Let's make it.</h2>
-        <p>Send me your footage or just the idea, even if it's still rough. I reply fastest on Telegram.</p>
+        <h2 data-i18n="ctaTitle">Got an <em>idea</em>? Let's make it.</h2>
+        <p data-i18n="ctaText">Send me your footage or just the idea, even if it's still rough. I reply fastest on Telegram.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://t.me/SeeQwell">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.3 2.9 10.5c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8s.7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.3-1.8ZM8.3 13.1l9.4-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.4-1.9-4.7Z"/></svg>
@@ -299,9 +309,9 @@ footer .right { display: flex; align-items: center; gap: 16px; }
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Sergei · Video Editor</span>
+    <span data-i18n="copy">© 2026 Sergei · Video Editor</span>
     <div class="right">
-      <a href="#contact">Get in touch</a>
+      <a href="#contact" data-i18n="navContact">Get in touch</a>
       <a href="https://t.me/SeeQwell">Telegram</a>
       <a href="https://www.instagram.com/konovalovedit/">Instagram</a>
     </div>
@@ -309,6 +319,72 @@ footer .right { display: flex; align-items: center; gap: 16px; }
 </footer>
 
 <script>
+// Language: English is the default. Russian texts live here; English is read from the page itself.
+(function () {
+  var RU = {
+    title: 'Сергей, видеомонтажёр',
+    desc: 'Сергей, видеомонтажёр. Вертикальный и горизонтальный контент. Открыт к любым проектам и экспериментам.',
+    navWork: 'Работы', navAbout: 'Обо мне', navContact: 'Связаться',
+    badge: 'Открыт для новых проектов',
+    h1: 'Монтаж <em>в духе времени</em> для <em>любого экрана</em>.',
+    lead: 'Монтирую видео для блогеров и брендов. Вертикальные, горизонтальные и всё, что захочется попробовать дальше.',
+    tick1: 'Разбираюсь в трендах', tick2: 'Открыт к любым идеям и экспериментам',
+    btnTg: 'Написать в Telegram', btnWork: 'Смотреть работы',
+    showreel: 'Шоурил', heroSoon: 'Видео в шапке · скоро', soon: 'Скоро',
+    eyebrow: 'Портфолио',
+    workTitle: 'Несколько <em>моих работ</em>',
+    subVert: 'Вертикальные <small>9:16 · REELS</small>',
+    subHor: 'Горизонтальные <small>16:9 · ВИДЕО</small>',
+    reel: 'Рилс', video: 'Видео',
+    photoAlt: 'Сергей, видеомонтажёр',
+    aboutTitle: 'Привет, я <em>Сергей</em>',
+    about1: 'Я монтирую видео для тех, кто хочет <strong>попробовать что-то новое</strong>, а не повторять то, что уже сработало. Открыт к любым проектам и экспериментам: первый рилс для нового аккаунта, серия роликов, видео для бренда или идея, которую ещё никто не пробовал.',
+    about2: 'Внимательно слежу за трендами: форматы, темп, звуки, переходы. Монтирую и <strong>вертикальные</strong>, и <strong>горизонтальные</strong> видео, чтобы одна идея жила на любой платформе.',
+    fact2: 'YouTube и длинные видео', fact3b: 'Любой', fact3: 'Проект, ниша или эксперимент',
+    ctaTitle: 'Есть <em>идея</em>? Давайте воплотим.',
+    ctaText: 'Пришлите исходники или просто идею, даже если она пока сырая. Быстрее всего отвечаю в Telegram.',
+    copy: '© 2026 Сергей · Видеомонтажёр'
+  };
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var alts = document.querySelectorAll('[data-i18n-alt]');
+  var meta = document.querySelector('meta[name="description"]');
+  var EN = { title: document.title, desc: meta.content };
+  nodes.forEach(function (el) { el.setAttribute('data-en', el.innerHTML); });
+  alts.forEach(function (el) { el.setAttribute('data-en-alt', el.alt); });
+
+  function apply(lang) {
+    var ru = lang === 'ru';
+    document.documentElement.lang = ru ? 'ru' : 'en';
+    document.title = ru ? RU.title : EN.title;
+    meta.content = ru ? RU.desc : EN.desc;
+    nodes.forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      el.innerHTML = ru && RU[k] ? RU[k] : el.getAttribute('data-en');
+    });
+    alts.forEach(function (el) {
+      el.alt = ru ? RU[el.getAttribute('data-i18n-alt')] : el.getAttribute('data-en-alt');
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+  }
+
+  // ?lang=ru in the address opens the Russian version directly (handy for sharing).
+  var lang = 'en';
+  var q = (location.search.match(/[?&]lang=(en|ru)/) || [])[1];
+  if (q) lang = q;
+  else { try { lang = localStorage.getItem('lang') === 'ru' ? 'ru' : 'en'; } catch (e) {} }
+  if (lang !== 'en') apply(lang);
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      apply(l);
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    });
+  });
+})();
+
 // Fill each slot with its video once the file exists; otherwise the placeholder stays.
 document.querySelectorAll('.slot[data-video]').forEach(function (slot) {
   var src = slot.getAttribute('data-video');
